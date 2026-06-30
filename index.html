@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irfan — Links</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080b12;
+      --card: rgba(255,255,255,0.04);
+      --card-hover: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.2);
+      --text: #f0f4fa;
+      --muted: #6b7280;
+      --g: #22c55e;
+      --p: #a78bfa;
+      --a: #f59e0b;
+      --pk: #e879f9;
+      --g-dim: rgba(34,197,94,0.12);
+      --p-dim: rgba(167,139,250,0.12);
+      --a-dim: rgba(245,158,11,0.12);
+      --pk-dim: rgba(232,121,249,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 1rem 6rem;
+      overflow-x: hidden;
+    }
+
+    /* ── Canvas bg ── */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Radial spotlight behind avatar ── */
+    .spotlight {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 3.5rem;
+    }
+    .spotlight::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 340px; height: 260px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(167,139,250,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Avatar ── */
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 96px; height: 96px;
+    }
+
+    .avatar-ring svg {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2a1a 0%, #1a1330 50%, #2a1f05 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .handle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #f0f4fa 40%, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bio {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    /* ── Venture pills ── */
+    .pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.25rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid;
+      letter-spacing: 0.04em;
+    }
+    .pill.g  { color: var(--g);  border-color: rgba(34,197,94,0.3);  background: rgba(34,197,94,0.07); }
+    .pill.p  { color: var(--p);  border-color: rgba(167,139,250,0.3); background: rgba(167,139,250,0.07); }
+    .pill.a  { color: var(--a);  border-color: rgba(245,158,11,0.3);  background: rgba(245,158,11,0.07); }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2rem 0 0.875rem;
+      padding: 0 2px;
+    }
+
+    .section-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .section-icon.g  { background: var(--g-dim); }
+    .section-icon.p  { background: var(--p-dim); }
+    .section-icon.a  { background: var(--a-dim); }
+    .section-icon.pk { background: var(--pk-dim); }
+
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Link card ── */
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      margin-bottom: 8px;
+      transition: background 0.2s, border-color 0.2s, transform 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: inherit;
+    }
+
+    .link-card.g::before  { background: linear-gradient(90deg, rgba(34,197,94,0.06) 0%, transparent 60%); }
+    .link-card.p::before  { background: linear-gradient(90deg, rgba(167,139,250,0.06) 0%, transparent 60%); }
+    .link-card.a::before  { background: linear-gradient(90deg, rgba(245,158,11,0.06) 0%, transparent 60%); }
+    .link-card.pk::before { background: linear-gradient(90deg, rgba(232,121,249,0.06) 0%, transparent 60%); }
+
+    .link-card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+    .link-card:hover::before { opacity: 1; }
+    .link-card:active { transform: translateY(0); }
+
+    /* Left accent stripe */
+    .link-card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 18%; bottom: 18%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .link-card.g::after  { background: var(--g); }
+    .link-card.p::after  { background: var(--p); }
+    .link-card.a::after  { background: var(--a); }
+    .link-card.pk::after { background: var(--pk); }
+    .link-card:hover::after { opacity: 1; }
+
+    .icon-wrap {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .icon-wrap.g  { background: var(--g-dim); }
+    .icon-wrap.p  { background: var(--p-dim); }
+    .icon-wrap.a  { background: var(--a-dim); }
+    .icon-wrap.pk { background: var(--pk-dim); }
+
+    .card-text { flex: 1; min-width: 0; position: relative; z-index: 1; }
+
+    .card-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-arrow {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.18s, color 0.18s;
+    }
+
+    .link-card:hover .card-arrow {
+      color: var(--text);
+      transform: translateX(3px);
+    }
+
+    /* ── New badge ── */
+    .badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(245,158,11,0.15);
+      color: var(--a);
+      border: 1px solid rgba(245,158,11,0.25);
+      margin-left: 6px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 3.5rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Entrance animations ── */
+    .avatar-wrap   { animation: fadeUp 0.6s ease both; }
+    .section-header { animation: fadeUp 0.5s ease both; }
+    .link-card     { animation: fadeUp 0.45s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .link-card:nth-child(1) { animation-delay: 0.05s; }
+    .link-card:nth-child(2) { animation-delay: 0.10s; }
+    .link-card:nth-child(3) { animation-delay: 0.15s; }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="spotlight"></div>
+
+<div class="container">
+
+  <!-- ── Profile ── -->
+  <div class="avatar-wrap">
+    <div class="avatar-ring">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="54" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#22c55e"/>
+            <stop offset="40%" stop-color="#a78bfa"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="avatar">I</div>
+    </div>
+
+    <span class="handle">Irfan</span>
+
+    <p class="bio">Building things I love · 🇲🇾</p>
+
+    <div class="pills">
+      <span class="pill g">🐟 AquaGuppy</span>
+      <span class="pill p">🎵 Music</span>
+      <span class="pill a">📦 Digital</span>
+    </div>
+  </div>
+
+  <!-- ── AquaGuppy ── -->
+  <div class="section-header" style="animation-delay:0.1s">
+    <div class="section-icon g">🐟</div>
+    <span class="section-title">AquaGuppy</span>
+    <div class="section-line"></div>
+  </div>
+
+  <a class="link-card g" href="https://aquaguppy.bcl.my" target="_blank" rel="noopener" style="animation-delay:0.15s">
+    <div class="icon-wrap g">🛒</div>
+    <div class="card-text">
+      <div class="card-title">AquaGuppy Shop</div>
+      <div class="card-sub">Browse &amp; order live guppies online</div>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <a class="link-card g" href="https://www.instagram.com/aquaguppy" target="_blank" rel="noopener" style="animation-delay:0.2s">
+    <div class="icon-wrap g">📸</div>
+    <div class="card-text">
+      <div class="card-title">Instagram @AquaGuppy</div>
+      <div class="card-sub">Photos, fish porn &amp; tank updates</div>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <a class="link-card g" href="https://www.threads.net/@aquaguppy" target="_blank" rel="noopener" style="animation-delay:0.25s">
+    <div class="icon-wrap g">🧵</div>
+    <div class="card-text">
+      <div class="card-title">Threads @AquaGuppy</div>
+      <div class="card-sub">Daily tips &amp; guppy talk</div>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <!-- ── Music ── -->
+  <div class="section-header" style="animation-delay:0.28s">
+    <div class="section-icon p">🎵</div>
+    <span class="section-title">Music</span>
+    <div class="section-line"></div>
+  </div>
+
+  <a class="link-card p" href="https://suno.com/@irfan" target="_blank" rel="noopener" style="animation-delay:0.32s">
+    <div class="icon-wrap p">🎧</div>
+    <div class="card-text">
+      <div class="card-title">Suno — My Tracks</div>
+      <div class="card-sub">Original AI-assisted music</div>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <!-- ── Digital Products ── -->
+  <div class="section-header" style="animation-delay:0.36s">
+    <div class="section-icon a">📦</div>
+    <span class="section-title">Digital products</span>
+    <div class="section-line"></div>
+  </div>
+
+  <a class="link-card a" href="https://irfan.gumroad.com" target="_blank" rel="noopener" style="animation-delay:0.4s">
+    <div class="icon-wrap a">🎓</div>
+    <div class="card-text">
+      <div class="card-title">Gumroad Store <span class="badge">SPM</span></div>
+      <div class="card-sub">Quiz apps &amp; study resources</div>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <!-- ── Social ── -->
+  <div class="section-header" style="animation-delay:0.44s">
+    <div class="section-icon pk">💬</div>
+    <span class="section-title">Follow</span>
+    <div class="section-line"></div>
+  </div>
+
+  <a class="link-card pk" href="https://www.threads.net/@irfan" target="_blank" rel="noopener" style="animation-delay:0.48s">
+    <div class="icon-wrap pk">🧵</div>
+    <div class="card-text">
+      <div class="card-title">Threads @irfan</div>
+      <div class="card-sub">Personal thoughts &amp; life updates</div>
+    </div>
+    <span class="card-arrow">→</span>
+  </a>
+
+  <footer>made with ♥ in Malaysia · Irfan © 2026</footer>
+</div>
+
+<script>
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function mkParticle() {
+    const cols = ['rgba(34,197,94,', 'rgba(167,139,250,', 'rgba(245,158,11,', 'rgba(232,121,249,'];
+    const col = cols[Math.floor(Math.random() * cols.length)];
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.4,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      col,
+      a: Math.random() * 0.45 + 0.1,
+    };
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({ length: 60 }, mkParticle);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.col + p.a + ')';
+      ctx.fill();
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10;
+      if (p.y > H + 10) p.y = -10;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  init();
+  draw();
+})();
+</script>
+
+</body>
+</html>
